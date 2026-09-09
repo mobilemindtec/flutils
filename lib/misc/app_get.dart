@@ -8,6 +8,12 @@ typedef GetWidgetMake<T> = T Function();
 
 class AppGet {
 
+  static bool isTablet = false;
+
+  static void init() {
+    isTablet = Device.isTablet();
+  }
+
   static T? getOrNull<T>(GetWidgetTest getTest, T? item){
     if(getTest()){
       return item;
@@ -59,14 +65,14 @@ class AppGet {
   }
 
   static T getPhoneOrTablet<T>(T item1, T item2){
-    if(Device.isTablet()){
+    if(isTablet){
       return item2;
     }
     return item1;
   }
 
   static T getTabletOrPhone<T>(T item1, T item2){
-    if(Device.isTablet()){
+    if(isTablet){
       return item1;
     }
     return item2;

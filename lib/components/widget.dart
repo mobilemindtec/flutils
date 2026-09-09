@@ -31,7 +31,7 @@ class WidgetUtil {
   }
   static Widget space(double val){
     return SizedBox(
-      height: AppGet.getPhoneOrTablet(val, val * 1.5)
+      height: AppGet.getPhoneOrTablet(val, val * 1.5),
     );
   }
 
@@ -138,7 +138,7 @@ class WidgetUtil {
   }
 
   static Widget createEmptyList(FlutilsStyle style, {String text = "Nenhum registro encontrado", Color fontColor = Colors.black38, FontWeight fontWeight = FontWeight.normal, EdgeInsets margin = const EdgeInsets.only(top: 15)}){
-    var isTablet = Device.isTablet();
+    var isTablet = AppGet.isTablet;
 
     return Column(
       children: <Widget>[

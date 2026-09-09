@@ -30,3 +30,16 @@ extension FormattedMessage on Exception {
 extension PipeOperator<T, R> on T {
   R operator |(Function(T) f) => f(this);
 }
+
+extension IterableExtensions<T> on Iterable<T> {
+  Iterable<T> joinWith(T separator) sync* {
+    final iterator = this.iterator;
+    if (!iterator.moveNext()) return;
+
+    yield iterator.current;
+    while (iterator.moveNext()) {
+      yield separator;
+      yield iterator.current;
+    }
+  }
+}
